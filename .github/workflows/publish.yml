@@ -1,0 +1,52 @@
+# Publishes gatsby-plugin-hitsteps to npm on every version tag push (0.1.0, 0.2.0, ...).
+#
+# Publishing uses an npm trusted publisher (GitHub Actions OIDC). npm
+# automatically generates a provenance attestation for trusted-publishing
+# publishes from a public repository, so no --provenance flag or token is
+# needed in the normal state.
+#
+name: Publish
+
+on:
+  push:
+    tags:
+      # Matches 0.1.0, 1.2.3, 2.0.0-rc.1, etc. (no "v" prefix).
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      # Required to mint an OIDC token for npm trusted publishing + provenance.
+      id-token: write
+      # Scoped down from the default (write) for least-privilege publishing.
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Test
+        run: npm test
+
+      - name: Publish to npm
+        run: |
+          if [[ "$GITHUB_REF" != refs/tags/0.1.0 ]]; then
+            npm publish
+            exit
+          fi
+
+          [[ -n "$NPM_TOKEN" ]]
+          tarball="$RUNNER_TEMP/gatsby-plugin-hitsteps-0.1.0.tgz"
+          npm pack --pack-destination "$RUNNER_TEMP"
+          printf '%s  %s\n' 'f1f2793b2a1c0addd27666ec1354e357e0dffa3f68677817f759a74e1cf6a536' "$tarball" | sha256sum --check
+          NODE_AUTH_TOKEN="$NPM_TOKEN" npm publish "$tarball" --provenance --access public
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
