@@ -1,0 +1,39 @@
+{
+  "name": "gatsby-plugin-hitsteps",
+  "version": "0.1.0",
+  "description": "Hitsteps web analytics plugin for Gatsby. Adds the Hitsteps tracking snippet to every built page with one option.",
+  "main": "./gatsby-node.js",
+  "keywords": [
+    "gatsby",
+    "gatsby-plugin",
+    "analytics",
+    "hitsteps",
+    "tracking",
+    "web-analytics"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hitsteps/gatsby-plugin-hitsteps.git"
+  },
+  "homepage": "https://github.com/Hitsteps/gatsby-plugin-hitsteps#readme",
+  "bugs": {
+    "url": "https://github.com/Hitsteps/gatsby-plugin-hitsteps/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "gatsby-node.js",
+    "gatsby-ssr.js",
+    "hitsteps-core.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}
