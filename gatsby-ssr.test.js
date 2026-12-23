@@ -112,9 +112,17 @@ test("creates the exact async script component", () => {
   assert.equal(react.calls[0].type, "script");
   assert.deepEqual(react.calls[0].props, {
     key: "gatsby-plugin-hitsteps-tracking",
+    "data-cfasync": "false",
     src: `https://hitsteps.dev/code?code=${KEY}`,
     async: true,
   });
+  // Rocket Loader only honours the opt-out before src: the attribute must
+  // lead src in the props object, which React renders in object order.
+  const propKeys = Object.keys(react.calls[0].props);
+  assert.ok(
+    propKeys.indexOf("data-cfasync") < propKeys.indexOf("src"),
+    "data-cfasync must render before src",
+  );
   assert.equal(component, react.calls[0]);
 });
 

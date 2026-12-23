@@ -77,8 +77,11 @@ function buildTrackerUrl(siteKey) {
  * Create the React head component for the standard async script.
  *
  * React is provided by the Gatsby site, so this package keeps zero runtime
- * dependencies. The injected element matches the install-step snippet:
- * `<script async src="https://hitsteps.dev/code?code=<key>"></script>`.
+ * dependencies. The injected element matches the install-step snippet plus
+ * the Cloudflare Rocket Loader opt-out:
+ * `<script data-cfasync="false" src="https://hitsteps.dev/code?code=<key>" async></script>`.
+ * 'data-cfasync' leads src in the props object: React renders attributes in
+ * object order, and Rocket Loader only honours the opt-out before src.
  *
  * @param {{ createElement: function(string, object): object }} react React module
  * @param {string} siteKey validated site key
@@ -91,6 +94,7 @@ function createHeadComponent(react, siteKey) {
 
   return react.createElement("script", {
     key: "gatsby-plugin-hitsteps-tracking",
+    "data-cfasync": "false",
     src: buildTrackerUrl(siteKey),
     async: true,
   });
