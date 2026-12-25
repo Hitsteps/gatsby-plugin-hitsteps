@@ -1,26 +1,28 @@
 # gatsby-plugin-hitsteps
 
+See who is on your site right now, where they came from and which pages they open. Click heatmaps show you what gets their attention.
+
 Hitsteps web analytics for [Gatsby](https://www.gatsbyjs.com). Adds the Hitsteps
 tracking snippet to every page of your site with your Hitsteps site key — one
 option, no build-time network calls.
 
-New to Hitsteps? [Create your account](https://www.hitsteps.com/register.php?utm_source=github&utm_medium=plugin&utm_campaign=local_candidate),
+![Hitsteps live visitors and visitor journey, example data](https://raw.githubusercontent.com/Hitsteps/gatsby-plugin-hitsteps/main/docs/images/live-visitors.png)
+
+![Hitsteps click heatmap on a page, example data](https://raw.githubusercontent.com/Hitsteps/gatsby-plugin-hitsteps/main/docs/images/click-heatmap.png)
+
+See each step for Gatsby, including how to check your first visit, in the [Gatsby install guide](https://www.hitsteps.com/plugin/?type=gatsby).
+
+New to Hitsteps? [Create your account](https://www.hitsteps.com/register.php?utm_source=gatsby&utm_medium=plugin&utm_campaign=gatsby_plugin),
 choose a plan and confirm a card to start your 7-day trial, then add your
-website and copy its tracking code from **Settings → Tracking code**. Direct
-plans bill after day seven unless you cancel before the trial ends.
+website and copy its tracking code from **Settings → Tracking code**.
+Billing starts after the trial unless you cancel before it ends.
 
 ## Install
 
-From npm (once published):
+From npm:
 
 ```sh
 npm install gatsby-plugin-hitsteps
-```
-
-Until then, from the sealed local tarball (no registry access needed):
-
-```sh
-npm install --offline ./gatsby-plugin-hitsteps-0.1.0.tgz
 ```
 
 Remove any existing manual Hitsteps snippet from your layouts before enabling
