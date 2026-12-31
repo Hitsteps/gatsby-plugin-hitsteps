@@ -15,6 +15,11 @@ See each step for Gatsby, including how to check your first visit, in the [Gatsb
 New to Hitsteps? [Create your account](https://www.hitsteps.com/register.php?utm_source=gatsby&utm_medium=plugin&utm_campaign=gatsby_plugin),
 add your website and copy the tracking snippet from Setup or **Settings → Tracking code**.
 
+New accounts start on the permanent Free plan, no card needed, and the dashboard
+is open right away.
+
+The 7-day Premium trial of Growth, Pro or Business is optional and needs a card.
+
 ## Install
 
 From npm:
@@ -82,13 +87,14 @@ injects the script element itself.
 
 - Open the site once in a normal browser after the plugin is installed and the
   site is rebuilt or redeployed.
-- If you're still in Setup, look under **Verify installation** for
-  **First visit recorded** within seven days of signup. A script can load and
-  the site can show as tracking without any visit. Only **First visit recorded**
-  confirms that Hitsteps received your visit in Setup.
-- If you have dashboard access, open the site's dashboard or **Recent visitors**
-  and confirm the visit there. Dashboard reports show individual visits and page
-  paths.
+- New account on Free, or already have dashboard access? Open the site's
+  dashboard or **Recent visitors** and confirm the visit there. Dashboard reports
+  show individual visits and page paths.
+- If your dashboard is locked because your account is still waiting for a trial,
+  look under **Verify installation** for **First visit recorded** within seven
+  days of signup. A script can load and the site can show as tracking without any
+  visit. Only **First visit recorded** confirms that Hitsteps received your visit
+  in Setup.
 
 ## Privacy and build behaviour
 

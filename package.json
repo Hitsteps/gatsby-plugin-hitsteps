@@ -1,6 +1,6 @@
 {
   "name": "gatsby-plugin-hitsteps",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Hitsteps web analytics plugin for Gatsby. Adds the Hitsteps tracking snippet to every built page with one option.",
   "main": "./gatsby-node.js",
   "keywords": [
