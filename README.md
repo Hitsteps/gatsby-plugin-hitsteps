@@ -13,9 +13,7 @@ option, no build-time network calls.
 See each step for Gatsby, including how to check your first visit, in the [Gatsby install guide](https://www.hitsteps.com/plugin/?type=gatsby).
 
 New to Hitsteps? [Create your account](https://www.hitsteps.com/register.php?utm_source=gatsby&utm_medium=plugin&utm_campaign=gatsby_plugin),
-choose a plan and confirm a card to start your 7-day trial, then add your
-website and copy its tracking code from **Settings → Tracking code**.
-Billing starts after the trial unless you cancel before it ends.
+add your website and copy the tracking snippet from Setup or **Settings → Tracking code**.
 
 ## Install
 
@@ -84,15 +82,13 @@ injects the script element itself.
 
 - Open the site once in a normal browser after the plugin is installed and the
   site is rebuilt or redeployed.
-- If you signed up directly and have not confirmed your trial card yet, the
-  dashboard stays locked. On your Setup page, look under **Verify installation**
-  for **First visit recorded**: within seven days of signup, this status confirms
-  your visit was accepted even while reports are locked. A script can load and
-  the site can show as tracking without any visit; only **First visit recorded**
-  confirms data.
+- If you're still in Setup, look under **Verify installation** for
+  **First visit recorded** within seven days of signup. A script can load and
+  the site can show as tracking without any visit. Only **First visit recorded**
+  confirms that Hitsteps received your visit in Setup.
 - If you have dashboard access, open the site's dashboard or **Recent visitors**
   and confirm the visit there. Dashboard reports show individual visits and page
-  paths, and open once your trial is confirmed.
+  paths.
 
 ## Privacy and build behaviour
 
